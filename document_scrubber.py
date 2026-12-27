@@ -48,13 +48,21 @@ def detect_kind(path: Path) -> str:
 
 
 def scrub_image(src: Path, dst: Path) -> None:
-    """إعادة إنشاء الصورة دون بيانات EXIF."""
+    """إعادة إنشاء الصورة دون بيانات EXIF (متوافق مع كل إصدارات Pillow)."""
     with Image.open(src) as img:
         fmt = img.format or "PNG"
         if img.mode == "P":
             img = img.convert("RGB")
+
+        # استخراج البكسلات بطريقة لا تطلق DeprecationWarning
+        if hasattr(img, "get_flattened_data"):
+            pixels = list(img.get_flattened_data())
+        else:
+            pixels = list(img.getdata())
+
         clean = Image.new(img.mode, img.size)
-        clean.putdata(list(img.getdata()))
+        clean.putdata(pixels)
+
         if fmt == "JPEG":
             clean = clean.convert("RGB")
             clean.save(dst, "JPEG", quality=95)
