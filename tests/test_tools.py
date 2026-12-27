@@ -132,7 +132,7 @@ class TestCSVAnonymizer:
         )
         out = tmp_path / "anon.csv"
         csvanon.anonymize_file(src, out, hash_cols=["email"],
-                               generalize={"age": 10}, drop=["address"],
+                               generalize={"age": 10}, drop_cols=["address"],
                                salt="test-salt")
         text = out.read_text(encoding="utf-8")
         assert "ali@example.com" not in text
