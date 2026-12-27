@@ -1,0 +1,47 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# === بيئات افتراضية ===
+.venv/
+venv/
+env/
+ENV/
+
+# === ملفات حساسة ===
+.env
+.env.*
+*.key
+*.pem
+secret.key
+receipts/
+*.receipt.json
+
+# === مخرجات الأدوات ===
+anon_*.csv
+*.anon.csv
+masked_*.txt
+reports/
+output/
+*.log
+
+# === اختبارات وتغطية ===
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# === IDE وأنظمة التشغيل ===
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
